@@ -1,7 +1,7 @@
 class Kestrel < Formula
   desc "Programming language with checked contracts, proofs, and a native backend"
   homepage "https://github.com/GeronimoCastano/kestrel"
-  version "0.3.1"
+  version "0.4.0"
   license "MIT"
 
   livecheck do
@@ -11,18 +11,18 @@ class Kestrel < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.3.1/kestrel-aarch64-apple-darwin.tar.gz"
-      sha256 "853722e4f0480c4eb5d0f0befd715046c1432ed07e3a6ddac02e42d56ef69b65"
+      url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.4.0/kestrel-aarch64-apple-darwin.tar.gz"
+      sha256 "a2d0cc4705c90671fb188d7787fad05b260906db46f8f537583975c32ae9f96a"
     end
     on_intel do
-      url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.3.1/kestrel-x86_64-apple-darwin.tar.gz"
-      sha256 "d8617f78059c4d64d18c4d9d0dde99810ed99e75f19250f87015ed2c96602638"
+      url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.4.0/kestrel-x86_64-apple-darwin.tar.gz"
+      sha256 "135ddb5e27af203e7d0cfce2f081c37f43ea4f1402b77d6eb510128d84cfb091"
     end
   end
 
   on_linux do
-    url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.3.1/kestrel-x86_64-unknown-linux-gnu.tar.gz"
-    sha256 "3f4c31ec748c2b193fe140e9239e4df6e246b7e8b7558a16f0bddc21cd9e9594"
+    url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.4.0/kestrel-x86_64-unknown-linux-gnu.tar.gz"
+    sha256 "eb2c041a3898575866d407d913199e05b63d7da0f916de64d7ccde078554680f"
 
     # macOS supplies Clang with the Command Line Tools and LAPACK with Accelerate.
     depends_on "llvm"
@@ -52,7 +52,7 @@ class Kestrel < Formula
     (testpath/"hello.kes").write 'print("Hello, Kestrel!")'
     assert_equal "Hello, Kestrel!", shell_output("#{bin}/kestrel run #{testpath}/hello.kes").strip
     (testpath/"batteries.kes").write <<~KES
-      import std.linalg
+      import std.numeric.linalg
       let A := Tensor([2.0, 1.0, 1.0, 3.0], shape = (2, 2))
       print((A @ linalg.inverse(A) - Tensor([1.0, 0.0, 0.0, 1.0], shape = (2, 2))).norm() < 1e-12)
       theorem positive(n : Int) : n > 0 requires h : n >= 1 {smt}
