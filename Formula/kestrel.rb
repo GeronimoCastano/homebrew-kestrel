@@ -1,7 +1,7 @@
 class Kestrel < Formula
   desc "Programming language with checked contracts, proofs, and a native backend"
   homepage "https://github.com/GeronimoCastano/kestrel"
-  version "0.4.1"
+  version "0.5.0"
   license "MIT"
 
   livecheck do
@@ -11,18 +11,18 @@ class Kestrel < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.4.1/kestrel-aarch64-apple-darwin.tar.gz"
-      sha256 "362972eca405a2f7b0c3601a4c839f5882db9170e0cd382f624ff32f9b163c34"
+      url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.5.0/kestrel-aarch64-apple-darwin.tar.gz"
+      sha256 "ab39019bd9dd20fad4ddfe65070271a38ca3da50836d68be8935aae31ce68843"
     end
     on_intel do
-      url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.4.1/kestrel-x86_64-apple-darwin.tar.gz"
-      sha256 "50547bcaef7b52acc04c6d0ec7fd770c66670da74e488de0da177b7b0f34d615"
+      url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.5.0/kestrel-x86_64-apple-darwin.tar.gz"
+      sha256 "78775cef3a0f880d3554290d08a39e3cd1904fd5ddab4678f15dd84d58a31a81"
     end
   end
 
   on_linux do
-    url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.4.1/kestrel-x86_64-unknown-linux-gnu.tar.gz"
-    sha256 "a429f1618124cc78efb980e345457f4299d60babf9ea6241c584550a41faca01"
+    url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.5.0/kestrel-x86_64-unknown-linux-gnu.tar.gz"
+    sha256 "f47f66c9a674aa92f29efdc2e996fcd497c7ba799591a9c1032ab4ffb7ac867d"
 
     # macOS supplies Clang with the Command Line Tools and LAPACK with Accelerate.
     depends_on "llvm"
