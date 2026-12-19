@@ -1,8 +1,11 @@
 class Kestrel < Formula
   desc "Programming language with checked contracts, proofs, and a native backend"
   homepage "https://github.com/GeronimoCastano/kestrel"
-  version "0.6.0"
+  version "0.7.0"
   license "MIT"
+
+  # KUI ships the native engine, its headers and the kui modules beside the compiler.
+  depends_on "GeronimoCastano/kestrel/kestrel-ui"
 
   livecheck do
     url :stable
@@ -11,18 +14,18 @@ class Kestrel < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.6.0/kestrel-aarch64-apple-darwin.tar.gz"
-      sha256 "e26037095c1f1469006013677efc0967e0654ec4c52e715275f2c6f917eeb448"
+      url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.7.0/kestrel-aarch64-apple-darwin.tar.gz"
+      sha256 "fe70fedebcecb36e324519534cecb6d0449e9dad316441a80cd39d4c86ec7f81"
     end
     on_intel do
-      url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.6.0/kestrel-x86_64-apple-darwin.tar.gz"
-      sha256 "4cf55331dca08595eb24ed0f39a27059061be5b7355b2a7c76c592a7051bf78e"
+      url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.7.0/kestrel-x86_64-apple-darwin.tar.gz"
+      sha256 "21e9428a62aeaa7de262790605d53902aec36b77456e642d6ca7f4ded674e066"
     end
   end
 
   on_linux do
-    url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.6.0/kestrel-x86_64-unknown-linux-gnu.tar.gz"
-    sha256 "abd23b3117cb5b1800d3afc6780c49e8c610a7dd8a108f63f777bbcb9de457f7"
+    url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.7.0/kestrel-x86_64-unknown-linux-gnu.tar.gz"
+    sha256 "35f8a8a8364d7d70574061542c2266ba09b7de3001153f545092bd5d3f0fa2a5"
 
     # macOS supplies Clang with the Command Line Tools and LAPACK with Accelerate.
     depends_on "llvm"
@@ -33,16 +36,18 @@ class Kestrel < Formula
   depends_on "z3"
 
   def install
+    # The wrapper names the KUI source tree and the Homebrew library directory so
+    # import kui.app and kestrel build work without any shell configuration.
+    libexec.install "kestrel"
+    env = {
+      KESTREL_LIBRARY_PATH: Formula["kestrel-ui"].opt_prefix/"share/kestrel-ui",
+      LIBRARY_PATH: [Formula["kestrel-ui"].opt_lib, HOMEBREW_PREFIX/"lib"].join(":")
+    }
     if OS.linux?
-      # Homebrew's Clang and OpenBLAS are not on the default search paths, so the
-      # wrapper names them.
-      libexec.install "kestrel"
-      (bin/"kestrel").write_env_script libexec/"kestrel",
-        KESTREL_CC:     Formula["llvm"].opt_bin/"clang",
-        KESTREL_LAPACK: Formula["openblas"].opt_lib/shared_library("libopenblas")
-    else
-      bin.install "kestrel"
+      env[:KESTREL_CC] = Formula["llvm"].opt_bin/"clang"
+      env[:KESTREL_LAPACK] = Formula["openblas"].opt_lib/shared_library("libopenblas")
     end
+    (bin/"kestrel").write_env_script libexec/"kestrel", **env
 
     generate_completions_from_executable(bin/"kestrel", "completions", shells: [:bash, :zsh, :fish])
   end
