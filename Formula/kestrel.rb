@@ -1,9 +1,8 @@
 class Kestrel < Formula
   desc "Programming language with checked contracts, proofs, and a native backend"
   homepage "https://github.com/GeronimoCastano/kestrel"
-  version "0.7.0"
+  version "0.8.0"
   license "MIT"
-  revision 1
 
   livecheck do
     url :stable
@@ -12,18 +11,18 @@ class Kestrel < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.7.0/kestrel-aarch64-apple-darwin.tar.gz"
-      sha256 "fe70fedebcecb36e324519534cecb6d0449e9dad316441a80cd39d4c86ec7f81"
+      url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.8.0/kestrel-aarch64-apple-darwin.tar.gz"
+      sha256 "88f28fc0de867f21d3ee97954df3a14662162ce7ef35d0fa5094fc5df48719c7"
     end
     on_intel do
-      url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.7.0/kestrel-x86_64-apple-darwin.tar.gz"
-      sha256 "21e9428a62aeaa7de262790605d53902aec36b77456e642d6ca7f4ded674e066"
+      url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.8.0/kestrel-x86_64-apple-darwin.tar.gz"
+      sha256 "23d2f79c6622a120651e0d7eed064c9934f4b63ac9f69f209869287d2f2abec1"
     end
   end
 
   on_linux do
-    url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.7.0/kestrel-x86_64-unknown-linux-gnu.tar.gz"
-    sha256 "35f8a8a8364d7d70574061542c2266ba09b7de3001153f545092bd5d3f0fa2a5"
+    url "https://github.com/GeronimoCastano/kestrel/releases/download/v0.8.0/kestrel-x86_64-unknown-linux-gnu.tar.gz"
+    sha256 "62f58ef4e0d91ddf1f20a2f8155ad68c17140ff2af25b5e7fd1b602727719999"
 
     # macOS supplies Clang with the Command Line Tools and LAPACK with Accelerate.
     depends_on "llvm"
@@ -47,8 +46,8 @@ class Kestrel < Formula
 
   # The native engine, its headers and the kui modules.
   resource "kestrel-ui" do
-    url "https://github.com/GeronimoCastano/kestrel-ui/releases/download/v1.0.0/kestrel-ui-1.0.0.tar.gz"
-    sha256 "773e62e8d14c8713e67552e8cbd6d033da9970e3a2e0a01a3b991f3076cef99c"
+    url "https://github.com/GeronimoCastano/kestrel-ui/releases/download/v1.1.0/kestrel-ui-1.1.0.tar.gz"
+    sha256 "dd692a06eb73dfe726e734e46505d6a5b0fc50be64ee256f155f7a3f0728a0d9"
   end
 
   def install
