@@ -3,6 +3,7 @@ class Kestrel < Formula
   homepage "https://github.com/GeronimoCastano/kestrel"
   version "0.9.0"
   license "MIT"
+  revision 1
 
   livecheck do
     url :stable
@@ -46,8 +47,8 @@ class Kestrel < Formula
 
   # The native engine, its headers and the kui modules.
   resource "kestrel-ui" do
-    url "https://github.com/GeronimoCastano/kestrel-ui/releases/download/v1.2.0/kestrel-ui-1.2.0.tar.gz"
-    sha256 "11a866f310ab1ceb84f1504a9784b971ec1d7922db290c44f05e857551df8578"
+    url "https://github.com/GeronimoCastano/kestrel-ui/releases/download/v1.3.0/kestrel-ui-1.3.0.tar.gz"
+    sha256 "dcc214edb851e4f1ecac4fa7b02893e7764a53215530f0622350ca26e04ba658"
   end
 
   def install
