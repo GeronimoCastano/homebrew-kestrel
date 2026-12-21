@@ -1,9 +1,9 @@
 class KestrelUi < Formula
   desc "Native UI framework for Kestrel"
   homepage "https://github.com/GeronimoCastano/kestrel-ui"
-  url "https://github.com/GeronimoCastano/kestrel-ui/releases/download/v1.1.0/kestrel-ui-1.1.0.tar.gz"
-  version "1.1.0"
-  sha256 "dd692a06eb73dfe726e734e46505d6a5b0fc50be64ee256f155f7a3f0728a0d9"
+  url "https://github.com/GeronimoCastano/kestrel-ui/releases/download/v1.2.0/kestrel-ui-1.2.0.tar.gz"
+  version "1.2.0"
+  sha256 "11a866f310ab1ceb84f1504a9784b971ec1d7922db290c44f05e857551df8578"
   license "MIT"
 
   livecheck do
