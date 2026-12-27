@@ -12,3 +12,10 @@ brew install --HEAD GeronimoCastano/kestrel/kestrel
 ```
 
 The language lives at <https://github.com/GeronimoCastano/kestrel>.
+
+The tap also carries [Unjam](https://github.com/GeronimoCastano/unjam), an app written in Kestrel that scans with any
+network printer:
+
+```sh
+brew install GeronimoCastano/kestrel/unjam
+```
