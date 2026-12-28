@@ -1,9 +1,9 @@
 class KestrelUi < Formula
   desc "Native UI framework for Kestrel"
   homepage "https://github.com/GeronimoCastano/kestrel-ui"
-  url "https://github.com/GeronimoCastano/kestrel-ui/releases/download/v1.5.0/kestrel-ui-1.5.0.tar.gz"
-  version "1.5.0"
-  sha256 "f713a6ffa4385fd7e639447bc506797f114d2f1ed4269f7b92f248ebeee4601a"
+  url "https://github.com/GeronimoCastano/kestrel-ui/releases/download/v1.6.0/kestrel-ui-1.6.0.tar.gz"
+  version "1.6.0"
+  sha256 "440c40073f56a2c59b18dadb0a735a74c5ed4843ff570b99ec5287b1a579cf02"
   license "MIT"
 
   livecheck do
@@ -22,6 +22,13 @@ class KestrelUi < Formula
   depends_on "sqlite"
 
   uses_from_macos "curl"
+
+  # AccessKit, which joins apps to Linux screen readers, publishes no library for ARM.
+  on_linux do
+    on_arm do
+      depends_on "rust" => :build
+    end
+  end
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-G", "Ninja",
